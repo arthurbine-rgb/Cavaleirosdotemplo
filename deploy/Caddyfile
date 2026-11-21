@@ -1,0 +1,18 @@
+# Servidor web do site (Caddy). O HTTPS é emitido e renovado automaticamente.
+cavaleirosdotemplo2776.com.br, http://82.25.64.201 {
+	root * /var/www/cavaleiros
+	encode zstd gzip
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+	@pages not path /assets/*
+	header @pages Cache-Control "no-cache"
+
+	# Site React: qualquer rota que não seja arquivo cai no index.html
+	try_files {path} /index.html
+	file_server
+}
+
+www.cavaleirosdotemplo2776.com.br {
+	redir https://cavaleirosdotemplo2776.com.br{uri} permanent
+}

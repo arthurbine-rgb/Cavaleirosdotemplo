@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Blue (#3B82F6) */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Gold (#F59E0B) */
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 215 100% 15%;
+    
+    --accent: 38 92% 50%;
+    --accent-foreground: 215 100% 15%;
+    
+    --background: 0 0% 98%;
+    --foreground: 222 47% 11%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 91% 60%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --radius: 0.5rem;
+
+    /* Session Types Colors (RGB) */
+    --session-type-ordinaria: 59 130 246;
+    --session-type-extraordinaria: 245 158 11;
+    --session-type-magna: 16 185 129;
+    --session-type-feriado: 239 68 68;
+    --session-type-recesso: 107 114 128;
+  }
+  
+  .dark {
+    /* Blue (#3B82F6) */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Gold (#F59E0B) */
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 215 100% 10%;
+    
+    --accent: 38 92% 50%;
+    --accent-foreground: 215 100% 10%;
+    
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 47% 15%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 15%;
+    --popover-foreground: 210 40% 98%;
+    
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217 91% 60%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Session Types Colors (RGB) - Same for dark mode to maintain branding */
+    --session-type-ordinaria: 59 130 246;
+    --session-type-extraordinaria: 245 158 11;
+    --session-type-magna: 16 185 129;
+    --session-type-feriado: 239 68 68;
+    --session-type-recesso: 107 114 128;
+  }
+}
+
+body {
+  @apply bg-background text-foreground;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utilities for admin interface */
+.admin-card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden;
+}
+
+.admin-header {
+  @apply text-2xl font-bold text-primary flex items-center gap-3;
+}
+
+/* Session Types Custom Utilities */
+.session-type-badge {
+  @apply inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-white;
+}
+
+.session-type-icon {
+  @apply w-4 h-4 flex-shrink-0;
+}
