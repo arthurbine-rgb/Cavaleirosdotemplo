@@ -28,8 +28,20 @@ git checkout --quiet --force "$NOVO"
 bun install --frozen-lockfile
 bun run --cwd apps/web build
 
+# Permissões do banco (só depois que os dados já foram importados)
+if sudo -u postgres psql -X -d cavaleiros -tAc "select to_regclass('public.obreiros') is not null" 2>/dev/null | grep -q t; then
+  sudo -u postgres psql -X -q -d cavaleiros -v ON_ERROR_STOP=1 -f deploy/db/seguranca.sql
+fi
+
 mkdir -p "$SITE_DIR"
 rsync -a --delete dist/apps/web/ "$SITE_DIR/"
+
+if ! cmp -s deploy/Caddyfile /etc/caddy/Caddyfile; then
+  cp deploy/Caddyfile /etc/caddy/Caddyfile
+  systemctl reload caddy
+fi
+systemctl restart cavaleiros-api 2>/dev/null || true
+
 mkdir -p "$(dirname "$STAMP")"
 echo "$NOVO" > "$STAMP"
 echo "Site publicado: $NOVO"
