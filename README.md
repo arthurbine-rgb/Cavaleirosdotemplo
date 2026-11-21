@@ -30,7 +30,7 @@ bun run build    # gera dist/apps/web
 ssh-keygen -t ed25519 -N "" -C vps-cavaleiros -f /root/.ssh/cavaleiros_deploy && cat /root/.ssh/cavaleiros_deploy.pub
 # adicione a chave em GitHub > Settings > Deploy keys (somente leitura), depois:
 GIT_SSH_COMMAND="ssh -i /root/.ssh/cavaleiros_deploy -o StrictHostKeyChecking=accept-new" \
-  git clone -b main git@github.com:arthurbine-rgb/Cavaleiros.git /opt/cavaleiros \
+  git clone -b main git@github.com:arthurbine-rgb/Cavaleirosdotemplo.git /opt/cavaleiros \
   && bash /opt/cavaleiros/deploy/instalar-vps.sh
 ```
 
