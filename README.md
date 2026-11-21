@@ -34,7 +34,7 @@ GIT_SSH_COMMAND="ssh -i /root/.ssh/cavaleiros_deploy -o StrictHostKeyChecking=ac
   && bash /opt/cavaleiros/deploy/instalar-vps.sh
 ```
 
-A instalação pede a connection string do Supabase (Dashboard → Connect → Session pooler) para copiar os dados. Ela só é usada nessa cópia e não fica gravada.
+No meio da instalação, os dados do site antigo (Horizons) são copiados para o banco novo (`deploy/db/importar-via-api.js`). A cópia lê as tabelas pela API pública do site antigo, então só funciona enquanto o site antigo continuar no ar com a área restrita aberta. Os dados ficam só na VPS, em `/root/backups-cavaleiros`. Para copiar de novo, apagando o banco atual: `bun /opt/cavaleiros/deploy/db/importar-via-api.js --substituir`.
 
 ## E-mail do formulário de contato (opcional)
 

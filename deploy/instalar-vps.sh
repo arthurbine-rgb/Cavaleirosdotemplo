@@ -75,8 +75,8 @@ fi
 
 TEM_DADOS=$(sudo -u postgres psql -X -d cavaleiros -tAc "select to_regclass('public.obreiros') is not null")
 if [[ "$TEM_DADOS" != "t" ]]; then
-  echo "   O banco ainda está vazio: vamos copiar os dados do Supabase."
-  bash "$REPO_DIR/deploy/db/importar-do-supabase.sh"
+  echo "   O banco ainda está vazio: vamos copiar os dados do site antigo."
+  bun "$REPO_DIR/deploy/db/importar-via-api.js"
 fi
 sudo -u postgres psql -X -q -d cavaleiros -v ON_ERROR_STOP=1 -f "$REPO_DIR/deploy/db/seguranca.sql"
 
