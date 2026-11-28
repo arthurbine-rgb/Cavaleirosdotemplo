@@ -24,7 +24,15 @@ bun run dev      # http://localhost:3000  (use VITE_API_URL=https://cavaleirosdo
 bun run build    # gera dist/apps/web
 ```
 
-## Instalar na VPS (uma vez, como root)
+## Instalar na VPS, em um comando (repositório público)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/arthurbine-rgb/Cavaleirosdotemplo/main/deploy/bootstrap.sh | bash
+```
+
+Se o terminal desconectar, a instalação continua; acompanhe com `tail -n 40 -f /root/instalacao.log`.
+
+## Instalar na VPS com chave de acesso (repositório privado)
 
 ```bash
 ssh-keygen -t ed25519 -N "" -C vps-cavaleiros -f /root/.ssh/cavaleiros_deploy && cat /root/.ssh/cavaleiros_deploy.pub
